@@ -15,13 +15,14 @@ class EternalSeniaWorld(World):
     options = eternal_senia_options.EternalSeniaOptions
     options_dataclass = eternal_senia_options.EternalSeniaOptions
     
+    
     def create_regions(self) -> None:
         regions.create_connect_regions(self)
         locations.create_all_locations(self)
         for loc in locations.location_rules:
             self.set_rule(self.get_location(loc.loc), loc.rule)
-        from Utils import visualize_regions
-        visualize_regions(self.multiworld.get_region("Tower Entrance", self.player), "my_world.puml")
+        #from Utils import visualize_regions
+        #visualize_regions(self.multiworld.get_region("Tower Entrance", self.player), "my_world.puml")
     
     def create_items(self) -> None:
         items.create_all_items(self)

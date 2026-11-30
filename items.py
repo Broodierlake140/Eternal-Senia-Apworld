@@ -9,7 +9,6 @@ if TYPE_CHECKING:
     from .world import EternalSeniaWorld
     
 ITEM_NAME_TO_ID = {
-    "Nothing": 0,
     "Phantom Strike": 1,
     "Splash Leap": 2,
     "Fairy Attack": 3,
@@ -50,7 +49,6 @@ ITEM_NAME_TO_ID = {
 }
 
 DEFAULT_ITEM_CLASSIFICATIONS = {
-    "Nothing": ItemClassification.filler,
     "Phantom Strike": ItemClassification.progression,
     "Splash Leap": ItemClassification.progression,
     "Fairy Attack": ItemClassification.progression,
@@ -75,10 +73,10 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Score: the Other Side of Sorrow - part 2": ItemClassification.progression,
     "Violet Crystal": ItemClassification.useful,
     "Broken Cross Pendant": ItemClassification.progression,
-    "Two-Handed Sword": ItemClassification.useful,
+    "Two-Handed Sword": ItemClassification.filler,
     "Warrior Armor": ItemClassification.progression,
-    "Warrior Glove": ItemClassification.useful,
-    "Warrior Cape": ItemClassification.useful,
+    "Warrior Glove": ItemClassification.filler,
+    "Warrior Cape": ItemClassification.filler,
     "Cross Pendant": ItemClassification.progression,
     "Health Ring": ItemClassification.useful,
     "Health Neckless": ItemClassification.useful,
@@ -98,7 +96,13 @@ def create_item_with_correct_classification(world: EternalSeniaWorld, name: str)
     return EternalSeniaItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 def get_random_filler_item_name(world: EternalSeniaWorld) -> str:
-    return "Nothing"
+    rand = world.random.randint(1,99)
+    if rand <= 33:
+        return "Two-Handed Sword"
+    elif rand >= 34 & rand <= 66:
+        return "Warrior Glove"
+    else:
+        return "Warrior Cape"
 
 def create_all_items(world: EternalSeniaWorld) -> None:
     items = {
@@ -142,6 +146,7 @@ def create_all_items(world: EternalSeniaWorld) -> None:
     }
     itempool: list[Item] = [
         #create_item_with_correct_classification(world, "Nothing")
+        #Was just reminder on how to do
     ]
     for _ in items.keys():
         for i in range(items[_]):
@@ -157,4 +162,8 @@ def create_all_items(world: EternalSeniaWorld) -> None:
     
     world.multiworld.itempool += itempool
     
-    world.multiworld.early_items[world.player]["Warrior Armor"] = 1
+    if world.options.warriorarmor == 1:
+        world.multiworld.early_items[world.player]["Warrior Armor"] = 1
+    elif world.options.warriorarmor == 2:
+        world.multiworld.local_early_items[world.player]["Warrior Armor"] = 1
+    
