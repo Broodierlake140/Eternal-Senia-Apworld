@@ -27,13 +27,13 @@ EternalSenia_Regions: dict[str, list[EternalSeniaEntranceRule]] = {
         EternalSeniaEntranceRule("Warrior Armor", Has("Fine Wood", 2)),
     ],
     "Frontier" : [
-        EternalSeniaEntranceRule("Fine Wood", True_()),
+        EternalSeniaEntranceRule("Tower Entrance", True_()),
     ],
     "Frontier - Fairy Attack" : [
         EternalSeniaEntranceRule("Frontier", Has("Fairy Attack")),
     ],
     "Sanctum" : [
-        EternalSeniaEntranceRule("Frontier - Fairy Attack", True_())
+        EternalSeniaEntranceRule("Tower Entrance", True_())
     ],
     "Sanctum - Scores & Blue Crystal" : [
         EternalSeniaEntranceRule("Sanctum", HasAll("Score: the Other Side of Sorrow - part I", "Score: the Other Side of Sorrow - part 2", "Blue Crystal"))
