@@ -86,6 +86,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Magic Hat": ItemClassification.useful,
     "Master Badge": ItemClassification.useful,
     "Connection Test Item": ItemClassification.progression,
+    "Nothing": ItemClassification.filler,
 }
 
 class EternalSeniaItem(Item):
@@ -140,7 +141,8 @@ def create_all_items(world: EternalSeniaWorld) -> None:
         "Healing Ribbon": 1,
         "Magic Hat": 1,
         "Master Badge": 1,
-        "Connection Test Item": 1
+        "Connection Test Item": 1,
+        "Nothing": 9
     }
     itempool: list[Item] = [
         #create_item_with_correct_classification(world, "Nothing")
