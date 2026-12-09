@@ -7,6 +7,10 @@ from . import items, regions, locations
 from . import options as eternal_senia_options
 
 class EternalSeniaWorld(World):
+    """
+    Eternal Senia is a 2015 freeware rpgmaker vx ace action rpg that revolves around "bump combat", with a female protagonist looking for her adoptive older sister. 
+    It includes multiple chests, boss rewards, and rewards from npcs.
+    """
     game = "Eternal Senia"
     origin_region_name = "Tower Entrance"
 

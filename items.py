@@ -73,7 +73,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Score: the Other Side of Sorrow - part 2": ItemClassification.progression,
     "Violet Crystal": ItemClassification.useful,
     "Broken Cross Pendant": ItemClassification.progression,
-    "Two-Handed Sword": ItemClassification.filler,
+    "Two-Handed Sword": ItemClassification.useful,
     "Warrior Armor": ItemClassification.progression,
     "Warrior Glove": ItemClassification.filler,
     "Warrior Cape": ItemClassification.filler,
@@ -96,10 +96,8 @@ def create_item_with_correct_classification(world: EternalSeniaWorld, name: str)
     return EternalSeniaItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 def get_random_filler_item_name(world: EternalSeniaWorld) -> str:
-    rand = world.random.randint(1,99)
-    if rand <= 33:
-        return "Two-Handed Sword"
-    elif rand >= 34 & rand <= 66:
+    rand = world.random.randint(1,100)
+    if rand <= 50:
         return "Warrior Glove"
     else:
         return "Warrior Cape"
@@ -166,4 +164,7 @@ def create_all_items(world: EternalSeniaWorld) -> None:
         world.multiworld.early_items[world.player]["Warrior Armor"] = 1
     elif world.options.warriorarmor == 2:
         world.multiworld.local_early_items[world.player]["Warrior Armor"] = 1
-    
+    if world.options.two_handed_sword == 1:
+        world.multiworld.early_items[world.player]["Two-Handed Sword"] = 1
+    if world.options.two_handed_sword == 2:
+        world.multiworld.local_early_items[world.player]["Two-Handed Sword"] = 1
