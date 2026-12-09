@@ -86,6 +86,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Magic Hat": ItemClassification.useful,
     "Master Badge": ItemClassification.useful,
     "Connection Test Item": ItemClassification.progression,
+    "Nothing": ItemClassification.filler,
 }
 
 class EternalSeniaItem(Item):
@@ -96,11 +97,13 @@ def create_item_with_correct_classification(world: EternalSeniaWorld, name: str)
     return EternalSeniaItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 def get_random_filler_item_name(world: EternalSeniaWorld) -> str:
-    rand = world.random.randint(1,100)
-    if rand <= 50:
+    rand = world.random.randint(1,99)
+    if rand <= 33:
         return "Warrior Glove"
-    else:
+    elif rand <= 66:
         return "Warrior Cape"
+    else:
+        return "Nothing"
 
 def create_all_items(world: EternalSeniaWorld) -> None:
     items = {
@@ -140,7 +143,8 @@ def create_all_items(world: EternalSeniaWorld) -> None:
         "Healing Ribbon": 1,
         "Magic Hat": 1,
         "Master Badge": 1,
-        "Connection Test Item": 1
+        "Connection Test Item": 1,
+        "Nothing": 9
     }
     itempool: list[Item] = [
         #create_item_with_correct_classification(world, "Nothing")
