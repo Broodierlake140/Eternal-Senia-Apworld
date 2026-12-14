@@ -29,8 +29,6 @@ class EternalSeniaWorld(World):
         #visualize_regions(self.multiworld.get_region("Tower Entrance", self.player), "my_world.puml")
     
     def create_items(self) -> None:
-        chest = self.get_location("Connection Test Chest")
-        chest.place_locked_item(self.create_item("Connection Test Item"))
         items.create_all_items(self)
 
         

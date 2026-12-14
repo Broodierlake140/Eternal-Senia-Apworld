@@ -71,7 +71,7 @@ LOCATION_NAME_TO_ID = {
     "Frontier Wisdom chest #1 (#4-7)" : 47,
     "Frontier Wisdom chest #2 (#4-7)" : 48,
     "Succubus Celith Defeated" : 49,
-    "Little Fiary hole in wall chest (#4-7)" : 50,
+    "Little Fairy hole in wall chest (#4-7)" : 50,
     "King Succubus" : 51,
     "Force Realm rare acessory chest" : 52,
     "Warlock defeated" : 53,
@@ -115,7 +115,6 @@ LOCATION_NAME_TO_ID = {
     "Sanctum Slimey bounty 3" : 91,
     "Sanctum Slimey bounty 4" : 92,
     "Sanctum Slimey all bounties reward" : 93,
-    "Connection Test Chest" : 94,
 }
 
 loc_regions: dict[str, list[str]] = {
@@ -129,8 +128,6 @@ loc_regions: dict[str, list[str]] = {
         "Entrance Dragon Defeated",
         "Warrior Armor Chest",
         
-        #Connection Test
-        "Connection Test Chest",
     ],
     "Warrior Armor": [
         "Warrior Glove Chest",
@@ -199,7 +196,7 @@ loc_regions: dict[str, list[str]] = {
         "Frontier Wisdom chest #1 (#4-7)",
         "Frontier Wisdom chest #2 (#4-7)",
         "Succubus Celith Defeated",
-        "Little Fiary hole in wall chest (#4-7)",
+        "Little Fairy hole in wall chest (#4-7)",
         "King Succubus",
         "Force Realm rare acessory chest",
         "Warlock defeated",
