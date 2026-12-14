@@ -52,14 +52,11 @@ def create_regions(world: EternalSeniaWorld) -> None:
         temp_reg = Region(_, world.player, world.multiworld)
         regions.append(temp_reg)
     regions.append(Region("Tower Entrance", world.player, world.multiworld))
-    logging.info(regions)
     world.multiworld.regions += regions
 
 def connect_regions(world: EternalSeniaWorld) -> None:
     for region in EternalSenia_Regions.keys():
         for ent in EternalSenia_Regions[region]:
-            logging.info(region)
-            logging.info("Connecting " + ent.source + " To " + region )
             reg1 = world.get_region(region)
             reg2 = world.get_region(ent.source)
             reg2.connect(reg1, "", ent.rule)

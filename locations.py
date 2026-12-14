@@ -266,11 +266,9 @@ loc_regions: dict[str, list[str]] = {
 }
 
 location_rules = [
-    EternalSeniaLocRule("Connection Test Chest", Has("Connection Test Item")),
-    
     #Forest
     EternalSeniaLocRule("Forest chest #1 Phantom Strike gap", Has("Phantom Strike")),
-    EternalSeniaLocRule("Forest chest #3 Pink Flower", HasAny("Splash Leap", "Fairy Attack")),
+    EternalSeniaLocRule("Forest chest #3 Pink Flower", HasAny("Splash Leap")),
     
     #Frontier
     EternalSeniaLocRule("Frontier chest #2 Phantom Gap", Has("Phantom Strike")),
@@ -314,10 +312,7 @@ def create_locations(world: EternalSeniaWorld) -> None:
         locs = []
         region = world.get_region(reg)
         for loc in loc_regions[reg]:
-            logging.info("Locs")
-            logging.info(loc)
             locs.append(loc)
-        logging.info(locs)
         region.add_locations(get_location_names_with_ids(locs), EternalSeniaLocation)
     world.set_completion_rule(Has("Eternal Mageleta defeated"))
 

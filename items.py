@@ -46,6 +46,7 @@ ITEM_NAME_TO_ID = {
     "Magic Hat": 35,
     "Master Badge": 36,
     "Connection Test Item": 37,
+    "Nothing": 0,
 }
 
 DEFAULT_ITEM_CLASSIFICATIONS = {
@@ -85,7 +86,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Healing Ribbon": ItemClassification.useful,
     "Magic Hat": ItemClassification.useful,
     "Master Badge": ItemClassification.useful,
-    "Connection Test Item": ItemClassification.progression,
+    "Connection Test Item": ItemClassification.filler,
     "Nothing": ItemClassification.filler,
 }
 
@@ -143,22 +144,22 @@ def create_all_items(world: EternalSeniaWorld) -> None:
         "Healing Ribbon": 1,
         "Magic Hat": 1,
         "Master Badge": 1,
-        "Connection Test Item": 1,
-        "Nothing": 9
+        "Nothing": 7
     }
+    #1 Less Since Connection Test Item Is Created And Placed In World.py
     itempool: list[Item] = [
         #create_item_with_correct_classification(world, "Nothing")
         #Was just reminder on how to do
     ]
     for _ in items.keys():
         for i in range(items[_]):
-            logging.info(_)
             itempool.append(create_item_with_correct_classification(world, _))
-            
     num_items = len(itempool)
     num_unfilled = len(world.multiworld.get_unfilled_locations(world.player))
 
     needed_items = num_unfilled - num_items
+    
+    
     
     itempool += [world.create_filler() for _ in range(needed_items)]
     
