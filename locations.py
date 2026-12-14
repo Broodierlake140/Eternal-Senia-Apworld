@@ -192,6 +192,7 @@ loc_regions: dict[str, list[str]] = {
     "Frontier - Fairy Attack" : [
         "Frontier chest #1 Fairy Gap",
         "Fairy Attack Tutorial",
+        "Frontier chest # 3 Destructible Wall",
         "Winged Demon King",
         "Frontier chest Passage of Bravery (#4-7)",
         "Death Defeated",
